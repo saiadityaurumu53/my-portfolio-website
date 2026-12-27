@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# my-portfolio-website
 
-## Getting Started
+Personal portfolio built with [Next.js](https://nextjs.org) (App Router, TypeScript), [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com).
 
-First, run the development server:
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Hero, featured projects, work experience, skills, latest posts, contact call-to-action |
+| `/about` | Bio, photo and skills |
+| `/projects` | Project cards with a technology filter |
+| `/projects/[slug]` | Case study for each project |
+| `/experience` | Work history timeline, education and résumé download |
+| `/blog`, `/blog/[slug]` | Articles |
+| `/contact` | Contact form (opens the visitor's email app) and social links |
+
+Also included: light and dark mode, a mobile menu, SEO metadata, `sitemap.xml`, `robots.txt` and a custom 404 page.
+
+## Editing your content
+
+All text lives in `src/content/`. Values marked `PLACEHOLDER` are sample text to replace:
+
+- `src/content/site.ts`: name, title, pitch, email, social links, bio, skills, experience and education
+- `src/content/projects.ts`: projects and their case studies
+- `src/content/posts.ts`: blog posts
+
+Replace `public/resume.pdf` with your résumé, and add a photo to `public/` and set `about.photo` in `site.ts`.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding shadcn/ui components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx shadcn@latest add dialog
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Components live in `src/components/ui/`.
 
-## Learn More
+## Deploying
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository in [Vercel](https://vercel.com/new) and deploy. Then set `siteConfig.url` in `src/content/site.ts` to your live URL.
