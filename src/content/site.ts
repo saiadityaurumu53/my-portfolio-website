@@ -153,6 +153,7 @@ export const experience: Experience[] = [
     role: "AI Forward Deployed Engineer",
     company: "Deloitte",
     location: "Dallas-Fort Worth Metroplex",
+    start: "Sep 2026",
     end: "Present",
   },
   {
@@ -160,6 +161,7 @@ export const experience: Experience[] = [
     company: "Vzure Solutions LLC (client: Cisco)",
     location: "Dallas, TX",
     start: "Jan 2024",
+    end: "Jul 2026",
     highlights: [
       "Designed a multi-agent AI system for Cisco data center automation, with a Network Helper Agent that provisions VMs, networking and storage through Cisco Intersight and UCS APIs, using LangGraph, the OpenAI Agents SDK, MCP and the A2A protocol.",
       "Architected and led full-stack development of Advensis, an enterprise AI platform on Django REST Framework, React and AWS, supporting GPT-4, Claude and Llama through Amazon Bedrock across 3 customer environments with sub-second latency.",
