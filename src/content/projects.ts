@@ -71,20 +71,22 @@ export const projects: Project[] = [
     slug: "application-metrics-dashboard",
     title: "Application Metrics Dashboard",
     summary:
-      "A full-stack dashboard that collects, stores and visualises server metrics like load averages and CPU stats in real time.",
-    tech: ["Next.js", "shadcn/ui", "Django REST Framework", "InfluxDB", "Telegraf", "Recharts"],
+      "A prototype APM-style monitoring platform that stores 100K+ time-series metrics and uses LLMs to explain performance spikes and regressions.",
+    tech: ["Next.js", "Django REST Framework", "InfluxDB", "Amazon Bedrock", "OpenAI", "Telegraf"],
     featured: true,
     repoUrl: gh("Application-Metrics-Project"),
     year: "2025",
-    context: "InfluxDB Hackathon",
+    context: "InfluxDB Hackathon winner",
     caseStudy: {
       overview:
-        "A monitoring tool that ingests system metrics into a time-series database and shows them on a clean, responsive dashboard.",
+        "A monitoring tool that collects, stores and visualises server metrics, then turns spikes, baselines and regressions into plain-language insights.",
       built: [
-        "Telegraf ingestion of load and CPU metrics into a local InfluxDB 3 instance.",
-        "A Django REST Framework back end with JWT sign-up and sign-in and role-based access for staff and regular users.",
-        "A Next.js App Router front end styled with shadcn/ui and Tailwind CSS, with charts built in Recharts.",
+        "Telegraf ingestion of load and CPU telemetry into InfluxDB 3, handling 100K+ time-series metrics.",
+        "LLM-driven summaries through the OpenAI API and Amazon Bedrock that explain what changed and why it matters.",
+        "A Django REST Framework back end with JWT sign-up and sign-in and role-based access.",
+        "A Next.js front end styled with shadcn/ui and Tailwind CSS, with charts built in Recharts.",
       ],
+      highlights: ["Won the InfluxDB Hackathon (July 2025)"],
     },
   },
   {
@@ -144,7 +146,7 @@ export const projects: Project[] = [
     tech: ["Python", "Deep Learning", "Neural Networks", "scikit-learn"],
     repoUrl: gh("CSE575-Project-ClassificationUsingNeuralNetworksandDeepLearning-SVHN-"),
     year: "2023",
-    context: "CSE 575 course project",
+    context: "Arizona State University, CSE 575",
     caseStudy: {
       overview:
         "An image classification project on the SVHN dataset of 32x32 digit images taken from Google Street View.",

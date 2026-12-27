@@ -13,7 +13,7 @@ export const siteConfig = {
   title: "AI Forward Deployed Engineer",
   company: "Deloitte",
   pitch:
-    "I build full-stack, AI-powered applications that solve real-world problems.",
+    "I design and ship production-grade distributed systems and AI-powered applications, from multi-agent systems to cloud-native platforms.",
   location: "Dallas-Fort Worth Metroplex",
   // Public contact email. Leave empty to hide the email link and contact form.
   email: "",
@@ -44,41 +44,96 @@ export const navLinks = [
 
 export const about = {
   intro: [
-    "I'm an AI Forward Deployed Engineer at Deloitte, based in the Dallas-Fort Worth area, where I build and deliver AI-powered solutions.",
-    "I enjoy building full-stack AI applications end to end, from Python back ends and LLM pipelines to Next.js front ends. I keep learning across deep learning, generative AI and full-stack development with Python and TypeScript.",
-    "I've built projects for hackathons and developer contests, including an AI appointment assistant on Amazon Bedrock and a résumé assistant using retrieval-augmented generation. I'm always happy to collaborate on AI applications that solve real-world problems.",
+    "I'm an AI Forward Deployed Engineer at Deloitte, based in the Dallas-Fort Worth area, with 5+ years of experience designing and delivering production-grade distributed systems and AI-powered applications.",
+    "My background is in backend engineering with Python, Java and TypeScript, clean architecture, REST API design and cloud-native deployments on AWS. I've built multi-agent AI systems with LangChain, LangGraph, MCP and A2A protocols, including agentic infrastructure automation for Cisco data centers.",
+    "I care about strong engineering fundamentals across the whole lifecycle, from system design and CI/CD to observability and running systems in production. I hold a Master's in Computer Science from Arizona State University.",
   ],
   photo: "", // path to a photo in /public, e.g. "/me.jpg"
 };
 
 export const skills: { category: string; items: string[] }[] = [
   {
-    category: "AI & LLMs",
+    category: "Agentic AI & LLMs",
     items: [
-      "Generative AI",
-      "LLM fine-tuning",
-      "RAG",
       "LangChain",
-      "Amazon Bedrock",
-      "NVIDIA NIM",
-      "FAISS",
+      "LangGraph",
+      "LlamaIndex",
+      "OpenAI Agents SDK",
+      "MCP",
+      "A2A",
+      "RAG",
+      "Multi-agent orchestration",
+      "Prompt engineering",
     ],
   },
   {
-    category: "Languages",
-    items: ["Python", "TypeScript", "JavaScript"],
+    category: "LLM providers & safety",
+    items: [
+      "OpenAI",
+      "Anthropic Claude",
+      "Amazon Bedrock",
+      "Google Gemini",
+      "Meta Llama",
+      "Guardrails",
+      "OWASP LLM Top 10",
+    ],
   },
   {
-    category: "Frontend",
-    items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui"],
+    category: "Languages & backend",
+    items: [
+      "Python",
+      "Java",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "Spring Boot",
+      "Django",
+      "Flask",
+      "REST APIs",
+      "WebSockets",
+    ],
   },
   {
-    category: "Backend & Data",
-    items: ["Flask", "Django REST Framework", "PostgreSQL", "DynamoDB", "InfluxDB"],
+    category: "Cloud & databases",
+    items: [
+      "AWS",
+      "EKS",
+      "Lambda",
+      "Step Functions",
+      "DynamoDB",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Pinecone",
+      "ChromaDB",
+      "pgvector",
+    ],
   },
   {
-    category: "Cloud & Tools",
-    items: ["AWS", "Vercel", "Docker", "Git"],
+    category: "CI/CD & DevOps",
+    items: [
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Jenkins",
+      "GitHub Actions",
+      "ArgoCD",
+      "GitOps",
+    ],
+  },
+  {
+    category: "Frontend & observability",
+    items: [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "OpenTelemetry",
+      "LangSmith",
+      "Grafana",
+      "Prometheus",
+    ],
   },
 ];
 
@@ -87,7 +142,7 @@ export type Experience = {
   company: string;
   location?: string;
   start?: string;
-  end: string;
+  end?: string;
   highlights?: string[];
   tech?: string[];
 };
@@ -100,10 +155,50 @@ export const experience: Experience[] = [
     location: "Dallas-Fort Worth Metroplex",
     end: "Present",
   },
+  {
+    role: "AI Software Engineer 2",
+    company: "Vzure Solutions LLC (client: Cisco)",
+    location: "Dallas, TX",
+    start: "Jan 2024",
+    highlights: [
+      "Designed a multi-agent AI system for Cisco data center automation, with a Network Helper Agent that provisions VMs, networking and storage through Cisco Intersight and UCS APIs, using LangGraph, the OpenAI Agents SDK, MCP and the A2A protocol.",
+      "Architected and led full-stack development of Advensis, an enterprise AI platform on Django REST Framework, React and AWS, supporting GPT-4, Claude and Llama through Amazon Bedrock across 3 customer environments with sub-second latency.",
+      "Built distributed task orchestration with AWS Step Functions and Lambda, including model routing, prompt caching and end-to-end observability with CloudWatch and OpenTelemetry.",
+      "Built a production RAG system with Django, Celery, RabbitMQ and ChromaDB, with fault-tolerant async ingestion across 500+ enterprise documents.",
+      "Implemented reusable AI safety guardrails and OWASP LLM Top 10 controls: input and output filtering, schema validation, PII detection and hallucination mitigation.",
+      "Owned the AWS deployment lifecycle with Docker, EKS and Terraform, plus Jenkins, GitHub Actions and ArgoCD pipelines with blue/green deployments.",
+    ],
+    tech: ["LangGraph", "MCP", "Amazon Bedrock", "Django", "React", "AWS", "Terraform"],
+  },
+  {
+    role: "Software Developer, AI",
+    company: "Arizona State University",
+    location: "Tempe, AZ",
+    start: "Jun 2023",
+    end: "Jan 2024",
+    highlights: [
+      "Built a proof-of-concept RAG assistant for course content with Python, Django and Amazon Bedrock, covering PDF parsing, chunking, embedding and citation-backed answers.",
+      "Indexed content in Pinecone with per-course namespaces and metadata filtering, and built JWT-secured REST APIs with Redis caching to cut LLM calls and latency.",
+    ],
+    tech: ["Python", "Django", "Amazon Bedrock", "Pinecone", "Redis"],
+  },
+  {
+    role: "Software Engineer",
+    company: "Tata Consultancy Services",
+    location: "Hyderabad, India",
+    start: "Apr 2019",
+    end: "Jul 2021",
+    highlights: [
+      "Developed Java and Spring Boot services for an enterprise payroll authentication platform, integrating ML risk scoring to trigger adaptive step-up MFA.",
+      "Containerized microservices with Docker on OpenShift and ran Jenkins CI/CD with blue/green, zero-downtime releases.",
+    ],
+    tech: ["Java", "Spring Boot", "Docker", "OpenShift", "Jenkins"],
+  },
 ];
 
-export function formatRange(job: { start?: string; end: string }) {
-  return job.start ? `${job.start} – ${job.end}` : job.end;
+export function formatRange(job: { start?: string; end?: string }) {
+  if (job.start && job.end) return `${job.start} – ${job.end}`;
+  return job.start ?? job.end ?? "";
 }
 
 export type Education = {
@@ -115,4 +210,17 @@ export type Education = {
 };
 
 // Education. The section is hidden while this list is empty.
-export const education: Education[] = [];
+export const education: Education[] = [
+  {
+    degree: "Master of Science in Computer Science",
+    school: "Arizona State University, Tempe, AZ",
+    start: "Aug 2021",
+    end: "May 2023",
+  },
+  {
+    degree: "BTech in Electronics and Communication Engineering",
+    school: "GITAM University, India",
+    start: "Aug 2015",
+    end: "May 2019",
+  },
+];
