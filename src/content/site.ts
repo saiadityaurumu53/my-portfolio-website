@@ -1,26 +1,36 @@
 // ---------------------------------------------------------------------------
-// Site content. Everything marked "PLACEHOLDER" is sample text: replace it
-// with your own details. All pages read from the files in this folder, so
-// editing them updates the whole site.
+// Site content. All pages read from the files in this folder, so editing
+// them updates the whole site. Fields left empty ("") are hidden on the site
+// until you fill them in.
 // ---------------------------------------------------------------------------
 
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const siteConfig = {
-  name: "Sai", // PLACEHOLDER: your full name
-  initials: "S",
-  title: "Software Engineer", // PLACEHOLDER: your role
+  name: "Sai Aditya Urumu",
+  shortName: "Sai",
+  initials: "SA",
+  title: "AI Forward Deployed Engineer",
+  company: "Deloitte",
   pitch:
-    "I build fast, accessible web apps and enjoy turning complex problems into simple products.", // PLACEHOLDER
-  location: "Your City, Country", // PLACEHOLDER
-  email: "hello@example.com", // PLACEHOLDER: the address the contact form sends to
-  url: "https://example.com", // PLACEHOLDER: your live site URL, used for SEO
-  resumeUrl: "/resume.pdf", // replace public/resume.pdf with your résumé
-  availability: "Open to new opportunities", // PLACEHOLDER
+    "I build full-stack, AI-powered applications that solve real-world problems.",
+  location: "Dallas-Fort Worth Metroplex",
+  // Public contact email. Leave empty to hide the email link and contact form.
+  email: "",
+  // Live site URL, used for SEO. Set NEXT_PUBLIC_SITE_URL to use a custom domain.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
+  // Put your résumé in /public (e.g. /resume.pdf) and set the path here.
+  resumeUrl: "",
+  // Short status shown as a badge on the home page. Leave empty to hide.
+  availability: "",
 };
 
 export const socials = {
   github: "https://github.com/saiadityaurumu53",
-  linkedin: "https://www.linkedin.com/in/your-handle", // PLACEHOLDER
-  email: `mailto:${siteConfig.email}`,
+  linkedin: "https://www.linkedin.com/in/sai-aditya-urumu",
+  email: siteConfig.email ? `mailto:${siteConfig.email}` : "",
 };
 
 export const navLinks = [
@@ -32,32 +42,43 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-// PLACEHOLDER: a few short paragraphs about you.
 export const about = {
   intro: [
-    "I'm a software engineer who loves building products that people enjoy using. I work across the stack, with a focus on clean front-end experiences backed by reliable APIs.",
-    "Lately I've been working with Next.js, TypeScript and cloud tooling, and I care a lot about performance, accessibility and good developer experience.",
-    "Outside of code, I like reading, travelling and learning new things.",
+    "I'm an AI Forward Deployed Engineer at Deloitte, based in the Dallas-Fort Worth area, where I build and deliver AI-powered solutions.",
+    "I enjoy building full-stack AI applications end to end, from Python back ends and LLM pipelines to Next.js front ends. I keep learning across deep learning, generative AI and full-stack development with Python and TypeScript.",
+    "I've built projects for hackathons and developer contests, including an AI appointment assistant on Amazon Bedrock and a résumé assistant using retrieval-augmented generation. I'm always happy to collaborate on AI applications that solve real-world problems.",
   ],
-  photo: "", // PLACEHOLDER: path to your photo in /public, e.g. "/me.jpg"
+  photo: "", // path to a photo in /public, e.g. "/me.jpg"
 };
 
 export const skills: { category: string; items: string[] }[] = [
   {
+    category: "AI & LLMs",
+    items: [
+      "Generative AI",
+      "LLM fine-tuning",
+      "RAG",
+      "LangChain",
+      "Amazon Bedrock",
+      "NVIDIA NIM",
+      "FAISS",
+    ],
+  },
+  {
     category: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "SQL"],
+    items: ["Python", "TypeScript", "JavaScript"],
   },
   {
     category: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+    items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui"],
   },
   {
-    category: "Backend",
-    items: ["Node.js", "REST APIs", "PostgreSQL", "Prisma"],
+    category: "Backend & Data",
+    items: ["Flask", "Django REST Framework", "PostgreSQL", "DynamoDB", "InfluxDB"],
   },
   {
-    category: "Tools & Cloud",
-    items: ["Git", "GitHub Actions", "Docker", "Vercel", "AWS"],
+    category: "Cloud & Tools",
+    items: ["AWS", "Vercel", "Docker", "Git"],
   },
 ];
 
@@ -65,40 +86,25 @@ export type Experience = {
   role: string;
   company: string;
   location?: string;
-  start: string;
+  start?: string;
   end: string;
-  highlights: string[];
+  highlights?: string[];
   tech?: string[];
 };
 
-// PLACEHOLDER: your work history, most recent first.
+// Work history, most recent first.
 export const experience: Experience[] = [
   {
-    role: "Software Engineer",
-    company: "Company Name",
-    location: "City",
-    start: "2024",
+    role: "AI Forward Deployed Engineer",
+    company: "Deloitte",
+    location: "Dallas-Fort Worth Metroplex",
     end: "Present",
-    highlights: [
-      "Built and shipped customer-facing features used by thousands of users.",
-      "Improved page load time by 40% by optimising rendering and data fetching.",
-      "Mentored new team members and led code reviews.",
-    ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL"],
-  },
-  {
-    role: "Software Engineering Intern",
-    company: "Another Company",
-    location: "City",
-    start: "2023",
-    end: "2023",
-    highlights: [
-      "Developed internal tools that saved the team several hours each week.",
-      "Wrote tests and documentation for a core service.",
-    ],
-    tech: ["React", "Node.js"],
   },
 ];
+
+export function formatRange(job: { start?: string; end: string }) {
+  return job.start ? `${job.start} – ${job.end}` : job.end;
+}
 
 export type Education = {
   degree: string;
@@ -108,13 +114,5 @@ export type Education = {
   details?: string;
 };
 
-// PLACEHOLDER: your education.
-export const education: Education[] = [
-  {
-    degree: "B.S. in Computer Science",
-    school: "University Name",
-    start: "2019",
-    end: "2023",
-    details: "Relevant coursework: Data Structures, Algorithms, Web Development.",
-  },
-];
+// Education. The section is hidden while this list is empty.
+export const education: Education[] = [];

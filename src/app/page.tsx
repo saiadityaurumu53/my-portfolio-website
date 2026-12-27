@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 
-import { experience, siteConfig, skills } from "@/content/site";
+import { experience, formatRange, siteConfig, skills } from "@/content/site";
 import { projects } from "@/content/projects";
 import { sortedPosts } from "@/content/posts";
 import { formatDate } from "@/lib/utils";
@@ -20,13 +20,17 @@ export default function HomePage() {
     <div className="space-y-24">
       {/* Hero */}
       <section className="space-y-6 pt-4 sm:pt-10">
-        <Badge variant="outline" className="gap-2 py-1">
-          <span className="size-2 rounded-full bg-emerald-500" />
-          {siteConfig.availability}
-        </Badge>
+        {siteConfig.availability && (
+          <Badge variant="outline" className="gap-2 py-1">
+            <span className="size-2 rounded-full bg-emerald-500" />
+            {siteConfig.availability}
+          </Badge>
+        )}
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-          Hi, I&apos;m {siteConfig.name}.
-          <span className="block text-muted-foreground">{siteConfig.title}.</span>
+          Hi, I&apos;m {siteConfig.shortName}.
+          <span className="block text-muted-foreground">
+            {siteConfig.title} at {siteConfig.company}.
+          </span>
         </h1>
         <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">
           {siteConfig.pitch}
@@ -43,11 +47,13 @@ export default function HomePage() {
           <Button size="lg" variant="outline" asChild>
             <Link href="/contact">Get in touch</Link>
           </Button>
-          <Button size="lg" variant="ghost" asChild>
-            <a href={siteConfig.resumeUrl} download>
-              <Download /> Résumé
-            </a>
-          </Button>
+          {siteConfig.resumeUrl && (
+            <Button size="lg" variant="ghost" asChild>
+              <a href={siteConfig.resumeUrl} download>
+                <Download /> Résumé
+              </a>
+            </Button>
+          )}
         </div>
         <SocialLinks />
       </section>
@@ -87,9 +93,7 @@ export default function HomePage() {
                 <h3 className="font-semibold">{job.role}</h3>
                 <p className="text-sm text-muted-foreground">{job.company}</p>
               </div>
-              <p className="text-sm text-muted-foreground">
-                {job.start} – {job.end}
-              </p>
+              <p className="text-sm text-muted-foreground">{formatRange(job)}</p>
             </div>
           ))}
         </div>

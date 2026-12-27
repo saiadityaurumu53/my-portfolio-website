@@ -1,4 +1,4 @@
-// PLACEHOLDER blog posts. Replace or remove. Each post's body is a list of
+// Blog posts. Add, edit or remove. Each post's body is a list of
 // paragraphs; headings start with "## ".
 
 export type Post = {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 
-import { education, experience, siteConfig } from "@/content/site";
+import { education, experience, formatRange, siteConfig } from "@/content/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,11 +17,13 @@ export default function ExperiencePage() {
     <div className="space-y-16">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <PageHeader title="Experience" description="Where I've worked and what I've done." />
-        <Button asChild className="shrink-0">
-          <a href={siteConfig.resumeUrl} download>
-            <Download /> Download résumé
-          </a>
-        </Button>
+        {siteConfig.resumeUrl && (
+          <Button asChild className="shrink-0">
+            <a href={siteConfig.resumeUrl} download>
+              <Download /> Download résumé
+            </a>
+          </Button>
+        )}
       </div>
 
       <section>
@@ -35,15 +37,17 @@ export default function ExperiencePage() {
                   {job.role} <span className="text-muted-foreground">· {job.company}</span>
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {job.start} – {job.end}
+                  {formatRange(job)}
                   {job.location ? ` · ${job.location}` : ""}
                 </p>
               </div>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
-                {job.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
-                ))}
-              </ul>
+              {job.highlights && job.highlights.length > 0 && (
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+                  {job.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
+              )}
               {job.tech && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {job.tech.map((t) => (
@@ -58,6 +62,7 @@ export default function ExperiencePage() {
         </ol>
       </section>
 
+      {education.length > 0 && (
       <section>
         <SectionHeading title="Education" />
         <div className="grid gap-6">
@@ -81,6 +86,7 @@ export default function ExperiencePage() {
           ))}
         </div>
       </section>
+      )}
     </div>
   );
 }

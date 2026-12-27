@@ -18,13 +18,13 @@ Also included: light and dark mode, a mobile menu, SEO metadata, `sitemap.xml`, 
 
 ## Editing your content
 
-All text lives in `src/content/`. Values marked `PLACEHOLDER` are sample text to replace:
+All text lives in `src/content/`. Fields left empty (`""`) are hidden on the site until you fill them in:
 
 - `src/content/site.ts`: name, title, pitch, email, social links, bio, skills, experience and education
 - `src/content/projects.ts`: projects and their case studies
 - `src/content/posts.ts`: blog posts
 
-Replace `public/resume.pdf` with your résumé, and add a photo to `public/` and set `about.photo` in `site.ts`.
+To add a résumé, put the PDF in `public/` and set `siteConfig.resumeUrl`. To add a photo, put it in `public/` and set `about.photo`. Setting `siteConfig.email` shows the email link and contact form.
 
 ## Development
 
@@ -45,4 +45,4 @@ Components live in `src/components/ui/`.
 
 ## Deploying
 
-Import the repository in [Vercel](https://vercel.com/new) and deploy. Then set `siteConfig.url` in `src/content/site.ts` to your live URL.
+Import the repository in [Vercel](https://vercel.com/new) and deploy. The site URL used for SEO comes from Vercel automatically; set `NEXT_PUBLIC_SITE_URL` if you use a custom domain.

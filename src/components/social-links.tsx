@@ -17,11 +17,13 @@ export function SocialLinks() {
           <LinkedInIcon className="size-5" />
         </a>
       </Button>
-      <Button variant="ghost" size="icon" asChild>
-        <a href={socials.email} aria-label="Email">
-          <Mail className="size-5" />
-        </a>
-      </Button>
+      {socials.email && (
+        <Button variant="ghost" size="icon" asChild>
+          <a href={socials.email} aria-label="Email">
+            <Mail className="size-5" />
+          </a>
+        </Button>
+      )}
     </div>
   );
 }

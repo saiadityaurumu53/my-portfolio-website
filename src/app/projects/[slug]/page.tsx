@@ -40,7 +40,10 @@ export default async function ProjectPage({
       </Button>
 
       <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">{project.year}</p>
+        <p className="text-sm text-muted-foreground">
+          {project.year}
+          {project.context ? ` · ${project.context}` : ""}
+        </p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {project.title}
         </h1>
@@ -73,37 +76,27 @@ export default async function ProjectPage({
       <Separator />
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">The problem</h2>
-        <p className="leading-relaxed text-muted-foreground">{caseStudy.problem}</p>
+        <h2 className="text-xl font-semibold">Overview</h2>
+        <p className="leading-relaxed text-muted-foreground">{caseStudy.overview}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">My role</h2>
-        <p className="leading-relaxed text-muted-foreground">{caseStudy.role}</p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Approach</h2>
+        <h2 className="text-xl font-semibold">What I built</h2>
         <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-          {caseStudy.approach.map((item, i) => (
+          {caseStudy.built.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
         </ul>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Results</h2>
-        <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-          {caseStudy.results.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      </section>
-
-      {caseStudy.lessons && (
+      {caseStudy.highlights && caseStudy.highlights.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">What I learned</h2>
-          <p className="leading-relaxed text-muted-foreground">{caseStudy.lessons}</p>
+          <h2 className="text-xl font-semibold">Highlights</h2>
+          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+            {caseStudy.highlights.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
         </section>
       )}
     </article>

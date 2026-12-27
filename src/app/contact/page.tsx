@@ -14,19 +14,27 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const links = [
-    { label: siteConfig.email, href: socials.email, icon: Mail },
-    { label: "GitHub", href: socials.github, icon: GitHubIcon },
+    ...(socials.email ? [{ label: siteConfig.email, href: socials.email, icon: Mail }] : []),
     { label: "LinkedIn", href: socials.linkedin, icon: LinkedInIcon },
+    { label: "GitHub", href: socials.github, icon: GitHubIcon },
   ];
 
   return (
     <div>
       <PageHeader
         title="Contact"
-        description="Have a project, role or question in mind? Send me a message and I'll get back to you."
+        description={
+          siteConfig.email
+            ? "Have a project, role or question in mind? Send me a message and I'll get back to you."
+            : "Have a project, role or question in mind? The best way to reach me is on LinkedIn."
+        }
       />
-      <div className="grid gap-10 md:grid-cols-[1fr_280px]">
-        <ContactForm />
+      <div
+        className={
+          siteConfig.email ? "grid gap-10 md:grid-cols-[1fr_280px]" : "max-w-sm"
+        }
+      >
+        {siteConfig.email && <ContactForm />}
         <Card className="h-fit">
           <CardHeader>
             <CardTitle>Elsewhere</CardTitle>
