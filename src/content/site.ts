@@ -8,7 +8,7 @@ const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const siteConfig = {
   name: "Sai Aditya Urumu",
-  shortName: "Sai",
+  shortName: "Sai Aditya",
   initials: "SA",
   title: "AI Forward Deployed Engineer",
   company: "Deloitte",
