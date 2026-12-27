@@ -16,7 +16,7 @@ export const siteConfig = {
     "I design and ship production-grade distributed systems and AI-powered applications, from multi-agent systems to cloud-native platforms.",
   location: "Dallas-Fort Worth Metroplex",
   // Public contact email. Leave empty to hide the email link and contact form.
-  email: "",
+  email: "saiadityaurumu53@gmail.com",
   // Live site URL, used for SEO. Set NEXT_PUBLIC_SITE_URL to use a custom domain.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
